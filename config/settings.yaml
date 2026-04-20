@@ -1,0 +1,116 @@
+# PySpark Application Configuration
+# ==================================
+# This file defines settings for database connections, Spark configuration,
+# and data source locations. Modify these values for your environment.
+
+# Database Configuration
+# Used when connecting to various databases via JDBC
+database:
+  # PostgreSQL Connection Example
+  postgresql:
+    host: localhost
+    port: 5432
+    database: my_database
+    user: postgres
+    password: your_password
+    driver: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/my_database
+  
+  # MySQL Connection Example (commented out)
+  # mysql:
+  #   host: localhost
+  #   port: 3306
+  #   database: my_database
+  #   user: root
+  #   password: your_password
+  #   driver: com.mysql.jdbc.Driver
+  #   url: jdbc:mysql://localhost:3306/my_database
+  
+  # SQL Server Connection Example (commented out)
+  # sqlserver:
+  #   host: localhost
+  #   port: 1433
+  #   database: my_database
+  #   user: sa
+  #   password: your_password
+  #   driver: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  #   url: jdbc:sqlserver://localhost:1433;databaseName=my_database
+
+# Spark Configuration
+# These settings control Spark's behavior
+spark:
+  # Application name
+  app_name: PySpark-DataIngestion
+  
+  # Master URL: "local[*]" uses all available processor cores
+  # Other examples: "local[4]" (4 cores), "spark://master:7077" (cluster)
+  master: local[*]
+  
+  # Memory allocation
+  executor_memory: 4g  # Memory per executor
+  driver_memory: 2g    # Memory for the driver program
+  
+  # Number of partitions (affects parallelism)
+  # Higher values = more parallelism but more overhead
+  default_parallelism: 8
+  
+  # Shuffle partition count (used in shuffles, joins, etc.)
+  shuffle_partitions: 200
+
+# Data Source Configuration
+# Paths to data files and locations
+data:
+  # Input data directory
+  input_path: ./data/input
+  
+  # Output directory for processed data
+  output_path: ./data/output
+  
+  # Archive directory for processed/old data
+  archive_path: ./data/archive
+  
+  # File formats to process
+  supported_formats:
+    - csv
+    - json
+    - parquet
+
+# CSV-specific Configuration
+csv:
+  # Default delimiter
+  delimiter: ","
+  
+  # Encoding
+  encoding: "utf-8"
+  
+  # Whether first row contains headers
+  header: true
+  
+  # Automatically infer schema from data
+  infer_schema: true
+
+# Logging Configuration
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: INFO
+  
+  # Log file location
+  log_file: logs/pyspark_app.log
+  
+  # Maximum log file size in bytes (10 MB)
+  max_file_size: 10485760
+  
+  # Number of backup log files to keep
+  backup_count: 5
+
+# Feature Flags
+# Control which features are enabled
+features:
+  # Enable data validation
+  validate_data: true
+  
+  # Enable data profiling (compute statistics)
+  profile_data: true
+  
+  # Enable schema validation against expected schema
+  validate_schema: true
